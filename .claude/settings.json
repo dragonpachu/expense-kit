@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path // empty' | { read -r f; case \"$f\" in *Parser.gs|*BankTemplates.gs|*Config.gs) node test/parser.test.js ;; esac; }",
+            "statusMessage": "Running parser tests..."
+          }
+        ]
+      }
+    ]
+  }
+}

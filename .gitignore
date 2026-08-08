@@ -1,0 +1,11 @@
+# Your own deployment config — contains your script id
+.clasp.json
+.clasprc.json
+
+# Never commit anything with a real token, key or spreadsheet id in it
+*.local.gs
+*.secret*
+.env
+
+.DS_Store
+node_modules/
